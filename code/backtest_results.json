@@ -1,0 +1,1097 @@
+{
+  "generated_at": "2026-06-25T11:17:59",
+  "model": "wealthy_coward_backtest_v2_intraday_stop",
+  "window": {
+    "start": "2026-03-31",
+    "end": "2026-06-25",
+    "trading_days": 60
+  },
+  "decisions": {
+    "trade_days": 42,
+    "skip_days": 18,
+    "skips_hard_event": 8,
+    "skips_vol_gap": 10
+  },
+  "trade_stats": {
+    "win_rate_pct": 95.24,
+    "wins": 40,
+    "losses": 2,
+    "avg_credit_per_share": 0.618,
+    "avg_win_per_tradeday": 73.28,
+    "avg_loss_per_tradeday": -184.54,
+    "worst_single_day": -235.0
+  },
+  "modeled_equity": {
+    "label": "MODELED \u2014 not live results",
+    "start_equity": 10000.0,
+    "final_equity": 12562.09,
+    "total_return_pct": 25.62,
+    "equity_curve": [
+      {
+        "date": "2026-04-06",
+        "equity": 10074.58
+      },
+      {
+        "date": "2026-04-13",
+        "equity": 10136.64
+      },
+      {
+        "date": "2026-04-14",
+        "equity": 10199.29
+      },
+      {
+        "date": "2026-04-15",
+        "equity": 10260.12
+      },
+      {
+        "date": "2026-04-16",
+        "equity": 10320.81
+      },
+      {
+        "date": "2026-04-17",
+        "equity": 10381.18
+      },
+      {
+        "date": "2026-04-20",
+        "equity": 10440.21
+      },
+      {
+        "date": "2026-04-21",
+        "equity": 10504.07
+      },
+      {
+        "date": "2026-04-23",
+        "equity": 10568.03
+      },
+      {
+        "date": "2026-04-24",
+        "equity": 10633.43
+      },
+      {
+        "date": "2026-04-27",
+        "equity": 10697.0
+      },
+      {
+        "date": "2026-04-28",
+        "equity": 10758.12
+      },
+      {
+        "date": "2026-05-01",
+        "equity": 10816.17
+      },
+      {
+        "date": "2026-05-04",
+        "equity": 10874.47
+      },
+      {
+        "date": "2026-05-05",
+        "equity": 10937.37
+      },
+      {
+        "date": "2026-05-06",
+        "equity": 10997.67
+      },
+      {
+        "date": "2026-05-07",
+        "equity": 11058.58
+      },
+      {
+        "date": "2026-05-11",
+        "equity": 11118.91
+      },
+      {
+        "date": "2026-05-13",
+        "equity": 11182.21
+      },
+      {
+        "date": "2026-05-14",
+        "equity": 11245.53
+      },
+      {
+        "date": "2026-05-15",
+        "equity": 11306.54
+      },
+      {
+        "date": "2026-05-18",
+        "equity": 11371.51
+      },
+      {
+        "date": "2026-05-19",
+        "equity": 11433.9
+      },
+      {
+        "date": "2026-05-20",
+        "equity": 11497.21
+      },
+      {
+        "date": "2026-05-21",
+        "equity": 11558.59
+      },
+      {
+        "date": "2026-05-22",
+        "equity": 11618.19
+      },
+      {
+        "date": "2026-05-26",
+        "equity": 11677.88
+      },
+      {
+        "date": "2026-05-27",
+        "equity": 11738.74
+      },
+      {
+        "date": "2026-05-29",
+        "equity": 11852.14
+      },
+      {
+        "date": "2026-06-01",
+        "equity": 11962.43
+      },
+      {
+        "date": "2026-06-02",
+        "equity": 12078.24
+      },
+      {
+        "date": "2026-06-03",
+        "equity": 12192.19
+      },
+      {
+        "date": "2026-06-04",
+        "equity": 12307.31
+      },
+      {
+        "date": "2026-06-09",
+        "equity": 12173.23
+      },
+      {
+        "date": "2026-06-10",
+        "equity": 12242.66
+      },
+      {
+        "date": "2026-06-12",
+        "equity": 12311.27
+      },
+      {
+        "date": "2026-06-15",
+        "equity": 12374.61
+      },
+      {
+        "date": "2026-06-16",
+        "equity": 12491.11
+      },
+      {
+        "date": "2026-06-17",
+        "equity": 12256.11
+      },
+      {
+        "date": "2026-06-22",
+        "equity": 12372.98
+      },
+      {
+        "date": "2026-06-23",
+        "equity": 12493.82
+      },
+      {
+        "date": "2026-06-24",
+        "equity": 12562.09
+      }
+    ]
+  },
+  "avoidance_proof": {
+    "mean_abs_move_trade_pct": 0.443,
+    "mean_abs_move_skip_pct": 0.642,
+    "biggest_moves": [
+      {
+        "date": "2026-06-05",
+        "abs_daily_move_pct": 1.962,
+        "daily_move_pct": -1.962,
+        "decision": "SKIP",
+        "skip_reason": "hard_event",
+        "hard_events": [
+          "Jobs/NFP"
+        ]
+      },
+      {
+        "date": "2026-03-31",
+        "abs_daily_move_pct": 1.784,
+        "daily_move_pct": 1.784,
+        "decision": "SKIP",
+        "skip_reason": "vol_gap",
+        "hard_events": []
+      },
+      {
+        "date": "2026-04-02",
+        "abs_daily_move_pct": 1.456,
+        "daily_move_pct": 1.456,
+        "decision": "SKIP",
+        "skip_reason": "vol_gap",
+        "hard_events": []
+      },
+      {
+        "date": "2026-06-17",
+        "abs_daily_move_pct": 1.375,
+        "daily_move_pct": -1.375,
+        "decision": "TRADE",
+        "skip_reason": null,
+        "hard_events": []
+      },
+      {
+        "date": "2026-04-13",
+        "abs_daily_move_pct": 1.283,
+        "daily_move_pct": 1.283,
+        "decision": "TRADE",
+        "skip_reason": null,
+        "hard_events": []
+      }
+    ],
+    "biggest_moves_skipped": 3
+  },
+  "verdict": {
+    "avoided_worst_days": true,
+    "modeled_edge_positive": true,
+    "notes": [
+      "FILTER WORKS: average |daily move| on SKIP days (0.642%) is LARGER than on TRADE days (0.443%) \u2014 the filter steered into calmer tape.",
+      "Of the 5 biggest move days, the strategy SKIPPED 3/5.",
+      "MODELED EDGE POSITIVE: $10,000 -> $12562.09 (25.62%). Remember this is a MODELED result on modeled option prices."
+    ]
+  },
+  "params": {
+    "risk_free_rate": 0.04,
+    "T_one_day_years": 0.003968253968253968,
+    "start_equity": 10000.0,
+    "risk_fraction": 0.02,
+    "short_strike_em_mult": 1.2,
+    "long_wing_em_mult": 1.7,
+    "macro_events": {
+      "FOMC": [
+        "2026-03-18",
+        "2026-04-29"
+      ],
+      "CPI": [
+        "2026-03-11",
+        "2026-04-10",
+        "2026-05-12"
+      ],
+      "PCE": [
+        "2026-04-09",
+        "2026-04-30",
+        "2026-05-28"
+      ],
+      "Jobs/NFP": [
+        "2026-04-03",
+        "2026-05-08",
+        "2026-06-05"
+      ],
+      "Powell": [
+        "2026-03-18",
+        "2026-04-29"
+      ]
+    }
+  },
+  "caveats": [
+    "Modeled option prices via Black-Scholes (no free historical 0DTE data).",
+    "v2 downside model: intraday high/low breach detection + stop-out at 2x credit (capped at wing width).",
+    "A short-strike touch is treated as a full stop-loss, even if price recovered by close (conservative).",
+    "Omits the live tool's opening-behavior factor (daily data only).",
+    "Black-Scholes approximation (lognormal, constant vol, no skew); no slippage or commissions."
+  ],
+  "per_day": [
+    {
+      "date": "2026-03-31",
+      "vix": 30.610000610351562,
+      "overnight_move_pct": 1.103,
+      "score": 78,
+      "category": "RED",
+      "decision": "SKIP",
+      "skip_reason": "vol_gap",
+      "hard_events": [],
+      "daily_move_pct": 1.784,
+      "trade_pnl": null,
+      "contracts": null
+    },
+    {
+      "date": "2026-04-01",
+      "vix": 25.25,
+      "overnight_move_pct": 0.547,
+      "score": 38,
+      "category": "ORANGE",
+      "decision": "SKIP",
+      "skip_reason": "vol_gap",
+      "hard_events": [],
+      "daily_move_pct": 0.205,
+      "trade_pnl": null,
+      "contracts": null
+    },
+    {
+      "date": "2026-04-02",
+      "vix": 24.540000915527344,
+      "overnight_move_pct": -1.346,
+      "score": 48,
+      "category": "RED",
+      "decision": "SKIP",
+      "skip_reason": "vol_gap",
+      "hard_events": [],
+      "daily_move_pct": 1.456,
+      "trade_pnl": null,
+      "contracts": null
+    },
+    {
+      "date": "2026-04-06",
+      "vix": 23.8700008392334,
+      "overnight_move_pct": 0.005,
+      "score": 30,
+      "category": "YELLOW",
+      "decision": "TRADE",
+      "skip_reason": null,
+      "hard_events": [],
+      "daily_move_pct": 0.468,
+      "trade_pnl": 74.58,
+      "contracts": 1
+    },
+    {
+      "date": "2026-04-07",
+      "vix": 24.170000076293945,
+      "overnight_move_pct": -0.346,
+      "score": 38,
+      "category": "ORANGE",
+      "decision": "SKIP",
+      "skip_reason": "vol_gap",
+      "hard_events": [],
+      "daily_move_pct": 0.391,
+      "trade_pnl": null,
+      "contracts": null
+    },
+    {
+      "date": "2026-04-08",
+      "vix": 25.780000686645508,
+      "overnight_move_pct": 2.605,
+      "score": 48,
+      "category": "RED",
+      "decision": "SKIP",
+      "skip_reason": "vol_gap",
+      "hard_events": [],
+      "daily_move_pct": -0.056,
+      "trade_pnl": null,
+      "contracts": null
+    },
+    {
+      "date": "2026-04-09",
+      "vix": 21.040000915527344,
+      "overnight_move_pct": -0.173,
+      "score": 18,
+      "category": "GREEN",
+      "decision": "SKIP",
+      "skip_reason": "hard_event",
+      "hard_events": [
+        "PCE"
+      ],
+      "daily_move_pct": 0.751,
+      "trade_pnl": null,
+      "contracts": null
+    },
+    {
+      "date": "2026-04-10",
+      "vix": 19.489999771118164,
+      "overnight_move_pct": 0.207,
+      "score": 18,
+      "category": "GREEN",
+      "decision": "SKIP",
+      "skip_reason": "hard_event",
+      "hard_events": [
+        "CPI"
+      ],
+      "daily_move_pct": -0.273,
+      "trade_pnl": null,
+      "contracts": null
+    },
+    {
+      "date": "2026-04-13",
+      "vix": 19.229999542236328,
+      "overnight_move_pct": -0.302,
+      "score": 26,
+      "category": "YELLOW",
+      "decision": "TRADE",
+      "skip_reason": null,
+      "hard_events": [],
+      "daily_move_pct": 1.283,
+      "trade_pnl": 62.07,
+      "contracts": 1
+    },
+    {
+      "date": "2026-04-14",
+      "vix": 19.1200008392334,
+      "overnight_move_pct": 0.232,
+      "score": 18,
+      "category": "GREEN",
+      "decision": "TRADE",
+      "skip_reason": null,
+      "hard_events": [],
+      "daily_move_pct": 0.984,
+      "trade_pnl": 62.65,
+      "contracts": 1
+    },
+    {
+      "date": "2026-04-15",
+      "vix": 18.360000610351562,
+      "overnight_move_pct": 0.115,
+      "score": 18,
+      "category": "GREEN",
+      "decision": "TRADE",
+      "skip_reason": null,
+      "hard_events": [],
+      "daily_move_pct": 0.673,
+      "trade_pnl": 60.82,
+      "contracts": 1
+    },
+    {
+      "date": "2026-04-16",
+      "vix": 18.170000076293945,
+      "overnight_move_pct": 0.16,
+      "score": 18,
+      "category": "GREEN",
+      "decision": "TRADE",
+      "skip_reason": null,
+      "hard_events": [],
+      "daily_move_pct": 0.086,
+      "trade_pnl": 60.7,
+      "contracts": 1
+    },
+    {
+      "date": "2026-04-17",
+      "vix": 17.940000534057617,
+      "overnight_move_pct": 0.638,
+      "score": 26,
+      "category": "YELLOW",
+      "decision": "TRADE",
+      "skip_reason": null,
+      "hard_events": [],
+      "daily_move_pct": 0.566,
+      "trade_pnl": 60.36,
+      "contracts": 1
+    },
+    {
+      "date": "2026-04-20",
+      "vix": 17.479999542236328,
+      "overnight_move_pct": -0.192,
+      "score": 8,
+      "category": "GREEN",
+      "decision": "TRADE",
+      "skip_reason": null,
+      "hard_events": [],
+      "daily_move_pct": -0.008,
+      "trade_pnl": 59.04,
+      "contracts": 1
+    },
+    {
+      "date": "2026-04-21",
+      "vix": 18.8700008392334,
+      "overnight_move_pct": 0.22,
+      "score": 18,
+      "category": "GREEN",
+      "decision": "TRADE",
+      "skip_reason": null,
+      "hard_events": [],
+      "daily_move_pct": -0.873,
+      "trade_pnl": 63.86,
+      "contracts": 1
+    },
+    {
+      "date": "2026-04-22",
+      "vix": 19.5,
+      "overnight_move_pct": 0.72,
+      "score": 36,
+      "category": "ORANGE",
+      "decision": "SKIP",
+      "skip_reason": "vol_gap",
+      "hard_events": [],
+      "daily_move_pct": 0.29,
+      "trade_pnl": null,
+      "contracts": null
+    },
+    {
+      "date": "2026-04-23",
+      "vix": 18.920000076293945,
+      "overnight_move_pct": -0.24,
+      "score": 18,
+      "category": "GREEN",
+      "decision": "TRADE",
+      "skip_reason": null,
+      "hard_events": [],
+      "daily_move_pct": -0.148,
+      "trade_pnl": 63.96,
+      "contracts": 1
+    },
+    {
+      "date": "2026-04-24",
+      "vix": 19.309999465942383,
+      "overnight_move_pct": 0.325,
+      "score": 26,
+      "category": "YELLOW",
+      "decision": "TRADE",
+      "skip_reason": null,
+      "hard_events": [],
+      "daily_move_pct": 0.449,
+      "trade_pnl": 65.39,
+      "contracts": 1
+    },
+    {
+      "date": "2026-04-27",
+      "vix": 18.709999084472656,
+      "overnight_move_pct": -0.108,
+      "score": 18,
+      "category": "GREEN",
+      "decision": "TRADE",
+      "skip_reason": null,
+      "hard_events": [],
+      "daily_move_pct": 0.28,
+      "trade_pnl": 63.58,
+      "contracts": 1
+    },
+    {
+      "date": "2026-04-28",
+      "vix": 18.020000457763672,
+      "overnight_move_pct": -0.468,
+      "score": 26,
+      "category": "YELLOW",
+      "decision": "TRADE",
+      "skip_reason": null,
+      "hard_events": [],
+      "daily_move_pct": -0.018,
+      "trade_pnl": 61.12,
+      "contracts": 1
+    },
+    {
+      "date": "2026-04-29",
+      "vix": 17.829999923706055,
+      "overnight_move_pct": -0.097,
+      "score": 8,
+      "category": "GREEN",
+      "decision": "SKIP",
+      "skip_reason": "hard_event",
+      "hard_events": [
+        "FOMC",
+        "Powell"
+      ],
+      "daily_move_pct": 0.082,
+      "trade_pnl": null,
+      "contracts": null
+    },
+    {
+      "date": "2026-04-30",
+      "vix": 18.809999465942383,
+      "overnight_move_pct": 0.429,
+      "score": 26,
+      "category": "YELLOW",
+      "decision": "SKIP",
+      "skip_reason": "hard_event",
+      "hard_events": [
+        "PCE"
+      ],
+      "daily_move_pct": 0.564,
+      "trade_pnl": null,
+      "contracts": null
+    },
+    {
+      "date": "2026-05-01",
+      "vix": 16.889999389648438,
+      "overnight_move_pct": 0.36,
+      "score": 16,
+      "category": "GREEN",
+      "decision": "TRADE",
+      "skip_reason": null,
+      "hard_events": [],
+      "daily_move_pct": -0.083,
+      "trade_pnl": 58.05,
+      "contracts": 1
+    },
+    {
+      "date": "2026-05-04",
+      "vix": 16.989999771118164,
+      "overnight_move_pct": -0.08,
+      "score": 8,
+      "category": "GREEN",
+      "decision": "TRADE",
+      "skip_reason": null,
+      "hard_events": [],
+      "daily_move_pct": -0.286,
+      "trade_pnl": 58.3,
+      "contracts": 1
+    },
+    {
+      "date": "2026-05-05",
+      "vix": 18.290000915527344,
+      "overnight_move_pct": 0.524,
+      "score": 26,
+      "category": "YELLOW",
+      "decision": "TRADE",
+      "skip_reason": null,
+      "hard_events": [],
+      "daily_move_pct": 0.277,
+      "trade_pnl": 62.9,
+      "contracts": 1
+    },
+    {
+      "date": "2026-05-06",
+      "vix": 17.3799991607666,
+      "overnight_move_pct": 0.607,
+      "score": 26,
+      "category": "YELLOW",
+      "decision": "TRADE",
+      "skip_reason": null,
+      "hard_events": [],
+      "daily_move_pct": 0.779,
+      "trade_pnl": 60.3,
+      "contracts": 1
+    },
+    {
+      "date": "2026-05-07",
+      "vix": 17.389999389648438,
+      "overnight_move_pct": 0.166,
+      "score": 8,
+      "category": "GREEN",
+      "decision": "TRADE",
+      "skip_reason": null,
+      "hard_events": [],
+      "daily_move_pct": -0.472,
+      "trade_pnl": 60.91,
+      "contracts": 1
+    },
+    {
+      "date": "2026-05-08",
+      "vix": 17.079999923706055,
+      "overnight_move_pct": 0.458,
+      "score": 16,
+      "category": "GREEN",
+      "decision": "SKIP",
+      "skip_reason": "hard_event",
+      "hard_events": [
+        "Jobs/NFP"
+      ],
+      "daily_move_pct": 0.366,
+      "trade_pnl": null,
+      "contracts": null
+    },
+    {
+      "date": "2026-05-11",
+      "vix": 17.190000534057617,
+      "overnight_move_pct": -0.159,
+      "score": 8,
+      "category": "GREEN",
+      "decision": "TRADE",
+      "skip_reason": null,
+      "hard_events": [],
+      "daily_move_pct": 0.387,
+      "trade_pnl": 60.32,
+      "contracts": 1
+    },
+    {
+      "date": "2026-05-12",
+      "vix": 18.3799991607666,
+      "overnight_move_pct": -0.326,
+      "score": 26,
+      "category": "YELLOW",
+      "decision": "SKIP",
+      "skip_reason": "hard_event",
+      "hard_events": [
+        "CPI"
+      ],
+      "daily_move_pct": 0.175,
+      "trade_pnl": null,
+      "contracts": null
+    },
+    {
+      "date": "2026-05-13",
+      "vix": 17.989999771118164,
+      "overnight_move_pct": 0.039,
+      "score": 8,
+      "category": "GREEN",
+      "decision": "TRADE",
+      "skip_reason": null,
+      "hard_events": [],
+      "daily_move_pct": 0.52,
+      "trade_pnl": 63.3,
+      "contracts": 1
+    },
+    {
+      "date": "2026-05-14",
+      "vix": 17.8700008392334,
+      "overnight_move_pct": 0.181,
+      "score": 8,
+      "category": "GREEN",
+      "decision": "TRADE",
+      "skip_reason": null,
+      "hard_events": [],
+      "daily_move_pct": 0.608,
+      "trade_pnl": 63.32,
+      "contracts": 1
+    },
+    {
+      "date": "2026-05-15",
+      "vix": 17.260000228881836,
+      "overnight_move_pct": -0.853,
+      "score": 26,
+      "category": "YELLOW",
+      "decision": "TRADE",
+      "skip_reason": null,
+      "hard_events": [],
+      "daily_move_pct": -0.353,
+      "trade_pnl": 61.01,
+      "contracts": 1
+    },
+    {
+      "date": "2026-05-18",
+      "vix": 18.43000030517578,
+      "overnight_move_pct": 0.089,
+      "score": 18,
+      "category": "GREEN",
+      "decision": "TRADE",
+      "skip_reason": null,
+      "hard_events": [],
+      "daily_move_pct": -0.159,
+      "trade_pnl": 64.97,
+      "contracts": 1
+    },
+    {
+      "date": "2026-05-19",
+      "vix": 17.81999969482422,
+      "overnight_move_pct": -0.524,
+      "score": 16,
+      "category": "GREEN",
+      "decision": "TRADE",
+      "skip_reason": null,
+      "hard_events": [],
+      "daily_move_pct": -0.143,
+      "trade_pnl": 62.39,
+      "contracts": 1
+    },
+    {
+      "date": "2026-05-20",
+      "vix": 18.059999465942383,
+      "overnight_move_pct": 0.27,
+      "score": 18,
+      "category": "GREEN",
+      "decision": "TRADE",
+      "skip_reason": null,
+      "hard_events": [],
+      "daily_move_pct": 0.753,
+      "trade_pnl": 63.31,
+      "contracts": 1
+    },
+    {
+      "date": "2026-05-21",
+      "vix": 17.440000534057617,
+      "overnight_move_pct": -0.352,
+      "score": 16,
+      "category": "GREEN",
+      "decision": "TRADE",
+      "skip_reason": null,
+      "hard_events": [],
+      "daily_move_pct": 0.552,
+      "trade_pnl": 61.38,
+      "contracts": 1
+    },
+    {
+      "date": "2026-05-22",
+      "vix": 16.760000228881836,
+      "overnight_move_pct": 0.474,
+      "score": 16,
+      "category": "GREEN",
+      "decision": "TRADE",
+      "skip_reason": null,
+      "hard_events": [],
+      "daily_move_pct": -0.08,
+      "trade_pnl": 59.6,
+      "contracts": 1
+    },
+    {
+      "date": "2026-05-26",
+      "vix": 16.700000762939453,
+      "overnight_move_pct": 0.586,
+      "score": 16,
+      "category": "GREEN",
+      "decision": "TRADE",
+      "skip_reason": null,
+      "hard_events": [],
+      "daily_move_pct": 0.077,
+      "trade_pnl": 59.69,
+      "contracts": 1
+    },
+    {
+      "date": "2026-05-27",
+      "vix": 17.010000228881836,
+      "overnight_move_pct": 0.039,
+      "score": 8,
+      "category": "GREEN",
+      "decision": "TRADE",
+      "skip_reason": null,
+      "hard_events": [],
+      "daily_move_pct": -0.056,
+      "trade_pnl": 60.86,
+      "contracts": 1
+    },
+    {
+      "date": "2026-05-28",
+      "vix": 16.290000915527344,
+      "overnight_move_pct": -0.028,
+      "score": 8,
+      "category": "GREEN",
+      "decision": "SKIP",
+      "skip_reason": "hard_event",
+      "hard_events": [
+        "PCE"
+      ],
+      "daily_move_pct": 0.58,
+      "trade_pnl": null,
+      "contracts": null
+    },
+    {
+      "date": "2026-05-29",
+      "vix": 15.739999771118164,
+      "overnight_move_pct": 0.172,
+      "score": 8,
+      "category": "GREEN",
+      "decision": "TRADE",
+      "skip_reason": null,
+      "hard_events": [],
+      "daily_move_pct": 0.077,
+      "trade_pnl": 113.4,
+      "contracts": 2
+    },
+    {
+      "date": "2026-06-01",
+      "vix": 15.319999694824219,
+      "overnight_move_pct": -0.148,
+      "score": 8,
+      "category": "GREEN",
+      "decision": "TRADE",
+      "skip_reason": null,
+      "hard_events": [],
+      "daily_move_pct": 0.421,
+      "trade_pnl": 110.3,
+      "contracts": 2
+    },
+    {
+      "date": "2026-06-02",
+      "vix": 16.049999237060547,
+      "overnight_move_pct": -0.199,
+      "score": 8,
+      "category": "GREEN",
+      "decision": "TRADE",
+      "skip_reason": null,
+      "hard_events": [],
+      "daily_move_pct": 0.336,
+      "trade_pnl": 115.8,
+      "contracts": 2
+    },
+    {
+      "date": "2026-06-03",
+      "vix": 15.770000457763672,
+      "overnight_move_pct": -0.187,
+      "score": 8,
+      "category": "GREEN",
+      "decision": "TRADE",
+      "skip_reason": null,
+      "hard_events": [],
+      "daily_move_pct": -0.516,
+      "trade_pnl": 113.95,
+      "contracts": 2
+    },
+    {
+      "date": "2026-06-04",
+      "vix": 16.059999465942383,
+      "overnight_move_pct": -0.284,
+      "score": 8,
+      "category": "GREEN",
+      "decision": "TRADE",
+      "skip_reason": null,
+      "hard_events": [],
+      "daily_move_pct": 0.663,
+      "trade_pnl": 115.12,
+      "contracts": 2
+    },
+    {
+      "date": "2026-06-05",
+      "vix": 15.399999618530273,
+      "overnight_move_pct": -0.631,
+      "score": 26,
+      "category": "YELLOW",
+      "decision": "SKIP",
+      "skip_reason": "hard_event",
+      "hard_events": [
+        "Jobs/NFP"
+      ],
+      "daily_move_pct": -1.962,
+      "trade_pnl": null,
+      "contracts": null
+    },
+    {
+      "date": "2026-06-08",
+      "vix": 21.510000228881836,
+      "overnight_move_pct": 0.788,
+      "score": 36,
+      "category": "ORANGE",
+      "decision": "SKIP",
+      "skip_reason": "vol_gap",
+      "hard_events": [],
+      "daily_move_pct": -0.557,
+      "trade_pnl": null,
+      "contracts": null
+    },
+    {
+      "date": "2026-06-09",
+      "vix": 18.920000076293945,
+      "overnight_move_pct": 0.597,
+      "score": 26,
+      "category": "YELLOW",
+      "decision": "TRADE",
+      "skip_reason": null,
+      "hard_events": [],
+      "daily_move_pct": -0.885,
+      "trade_pnl": -134.07,
+      "contracts": 1
+    },
+    {
+      "date": "2026-06-10",
+      "vix": 19.8700008392334,
+      "overnight_move_pct": -0.497,
+      "score": 26,
+      "category": "YELLOW",
+      "decision": "TRADE",
+      "skip_reason": null,
+      "hard_events": [],
+      "daily_move_pct": -1.085,
+      "trade_pnl": 69.43,
+      "contracts": 1
+    },
+    {
+      "date": "2026-06-11",
+      "vix": 22.219999313354492,
+      "overnight_move_pct": 0.459,
+      "score": 38,
+      "category": "ORANGE",
+      "decision": "SKIP",
+      "skip_reason": "vol_gap",
+      "hard_events": [],
+      "daily_move_pct": 1.235,
+      "trade_pnl": null,
+      "contracts": null
+    },
+    {
+      "date": "2026-06-12",
+      "vix": 19.440000534057617,
+      "overnight_move_pct": 0.4,
+      "score": 26,
+      "category": "YELLOW",
+      "decision": "TRADE",
+      "skip_reason": null,
+      "hard_events": [],
+      "daily_move_pct": 0.14,
+      "trade_pnl": 68.61,
+      "contracts": 1
+    },
+    {
+      "date": "2026-06-15",
+      "vix": 17.68000030517578,
+      "overnight_move_pct": 1.362,
+      "score": 26,
+      "category": "YELLOW",
+      "decision": "TRADE",
+      "skip_reason": null,
+      "hard_events": [],
+      "daily_move_pct": 0.396,
+      "trade_pnl": 63.34,
+      "contracts": 1
+    },
+    {
+      "date": "2026-06-16",
+      "vix": 16.200000762939453,
+      "overnight_move_pct": -0.037,
+      "score": 8,
+      "category": "GREEN",
+      "decision": "TRADE",
+      "skip_reason": null,
+      "hard_events": [],
+      "daily_move_pct": -0.559,
+      "trade_pnl": 116.5,
+      "contracts": 2
+    },
+    {
+      "date": "2026-06-17",
+      "vix": 16.40999984741211,
+      "overnight_move_pct": 0.128,
+      "score": 8,
+      "category": "GREEN",
+      "decision": "TRADE",
+      "skip_reason": null,
+      "hard_events": [],
+      "daily_move_pct": -1.375,
+      "trade_pnl": -235.0,
+      "contracts": 2
+    },
+    {
+      "date": "2026-06-18",
+      "vix": 18.440000534057617,
+      "overnight_move_pct": 0.918,
+      "score": 36,
+      "category": "ORANGE",
+      "decision": "SKIP",
+      "skip_reason": "vol_gap",
+      "hard_events": [],
+      "daily_move_pct": -0.136,
+      "trade_pnl": null,
+      "contracts": null
+    },
+    {
+      "date": "2026-06-22",
+      "vix": 16.399999618530273,
+      "overnight_move_pct": 0.129,
+      "score": 8,
+      "category": "GREEN",
+      "decision": "TRADE",
+      "skip_reason": null,
+      "hard_events": [],
+      "daily_move_pct": -0.443,
+      "trade_pnl": 116.87,
+      "contracts": 2
+    },
+    {
+      "date": "2026-06-23",
+      "vix": 17.280000686645508,
+      "overnight_move_pct": -1.421,
+      "score": 26,
+      "category": "YELLOW",
+      "decision": "TRADE",
+      "skip_reason": null,
+      "hard_events": [],
+      "daily_move_pct": -0.031,
+      "trade_pnl": 120.84,
+      "contracts": 2
+    },
+    {
+      "date": "2026-06-24",
+      "vix": 19.489999771118164,
+      "overnight_move_pct": 0.217,
+      "score": 18,
+      "category": "GREEN",
+      "decision": "TRADE",
+      "skip_reason": null,
+      "hard_events": [],
+      "daily_move_pct": -0.263,
+      "trade_pnl": 68.27,
+      "contracts": 1
+    },
+    {
+      "date": "2026-06-25",
+      "vix": 18.6299991607666,
+      "overnight_move_pct": 0.773,
+      "score": 36,
+      "category": "ORANGE",
+      "decision": "SKIP",
+      "skip_reason": "vol_gap",
+      "hard_events": [],
+      "daily_move_pct": -0.69,
+      "trade_pnl": null,
+      "contracts": null
+    }
+  ]
+}

@@ -1,0 +1,7 @@
+# Python environment (rebuilt by the launcher on each machine)
+venv/
+__pycache__/
+*.pyc
+
+# macOS noise
+.DS_Store

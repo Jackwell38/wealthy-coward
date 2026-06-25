@@ -1,0 +1,42 @@
+THE WEALTHY COWARD
+A SPY 0DTE day-screening dashboard. Runs 100% on your own Mac. It never places trades.
+
+
+HOW TO START IT
+===============================================
+1. Double-click the file:  "Start Wealthy Coward.command"
+2. The first time, your Mac may say it can't open it because it's from an
+   unidentified developer. If so:
+       - Right-click (or Control-click) the file
+       - Choose "Open"
+       - Click "Open" again in the popup
+   You only have to do this once.
+3. A black window opens and does a one-time setup (about a minute).
+4. The dashboard opens automatically in your web browser.
+
+To use it again later, just double-click the same file. After the first run
+it starts in a few seconds.
+
+
+HOW TO STOP IT
+===============================================
+Close the black window, or click it and press  Control + C.
+
+
+GOOD TO KNOW
+===============================================
+- You need Python 3 installed. If you don't have it, the launcher tells you
+  where to get it (free): https://www.python.org/downloads/
+- Market data is free and delayed about 15 minutes. On weekends/holidays it
+  shows the last completed trading day.
+- The "events" toggles (FOMC, CPI, earnings, etc.) are a MANUAL morning
+  checklist. The app does not auto-detect them. Check them off yourself from
+  an economic calendar each morning.
+
+
+IMPORTANT
+===============================================
+This is an educational / paper screening tool only. It is NOT financial advice
+and it NEVER places trades. Market data comes from a free, unofficial, delayed
+source with no guarantee of accuracy. You alone are responsible for any trading
+decisions. 0DTE options can lose money extremely fast.

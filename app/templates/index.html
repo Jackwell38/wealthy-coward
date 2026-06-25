@@ -1,0 +1,393 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>The Wealthy Coward — SPY 0DTE Day Screen</title>
+  <link rel="stylesheet" href="/static/style.css" />
+</head>
+<body>
+  <div class="scanlines" aria-hidden="true"></div>
+
+  <header class="topbar">
+    <div class="brand">
+      <span class="prompt">&gt;_</span>
+      <span class="title">THE WEALTHY COWARD</span>
+      <span class="subtitle">SPY 0DTE day-screen // survivability over optimization</span>
+    </div>
+    <nav class="tabs">
+      <button class="tab active" data-tab="screen">SCREEN</button>
+      <button class="tab" data-tab="backtest">BACKTEST</button>
+      <button class="tab" data-tab="portfolio">PORTFOLIO</button>
+      <button class="tab" data-tab="learn">LEARN</button>
+      <button class="tab" data-tab="journal">JOURNAL</button>
+    </nav>
+  </header>
+
+  <main>
+    <!-- ===================== SCREEN TAB ===================== -->
+    <section id="tab-screen" class="tab-panel active">
+
+      <!-- Verdict banner -->
+      <div id="verdict-banner" class="verdict-banner loading">
+        <span id="verdict-text">Pulling live market data…</span>
+      </div>
+
+      <div class="grid-top">
+        <!-- Risk score -->
+        <div class="panel score-panel">
+          <div class="panel-label">RISK SCORE</div>
+          <div id="score-value" class="score-value">--</div>
+          <div id="score-category" class="score-category">—</div>
+          <div class="panel-foot">0 = calm · 100 = chaos</div>
+        </div>
+
+        <!-- Probability of Profit -->
+        <div class="panel pop-panel">
+          <div class="panel-label">PROBABILITY OF PROFIT</div>
+          <div id="pop-value" class="pop-value">--<span class="pct">%</span></div>
+          <div id="pop-label" class="pop-label">—</div>
+          <div class="panel-foot">model estimate from risk · no Greeks</div>
+        </div>
+
+        <!-- Wait time + countdown -->
+        <div class="panel wait-panel">
+          <div class="panel-label">WAIT BEFORE ENTRY</div>
+          <div class="wait-row">
+            <div id="wait-badge" class="wait-badge">-- min</div>
+          </div>
+          <div id="countdown" class="countdown">--:--</div>
+          <button id="countdown-btn" class="ghost-btn">START COUNTDOWN</button>
+          <div class="panel-foot">let the open settle before you commit</div>
+        </div>
+      </div>
+
+      <div class="grid-mid">
+        <!-- Morning checklist -->
+        <div class="panel checklist-panel">
+          <div class="panel-head">
+            <span class="panel-label">MORNING CHECKLIST</span>
+            <span class="hint">toggles re-score live</span>
+          </div>
+          <div id="checklist" class="checklist">
+            <!-- toggles injected by app.js -->
+          </div>
+          <button id="recheck-btn" class="primary-btn">↻ RE-CHECK (PULL FRESH DATA)</button>
+          <div id="recheck-status" class="recheck-status"></div>
+        </div>
+
+        <!-- Live market inputs -->
+        <div class="panel inputs-panel">
+          <div class="panel-label">LIVE INPUTS</div>
+          <ul id="inputs-list" class="inputs-list">
+            <li><span class="k">VIX</span><span id="in-vix" class="v">—</span></li>
+            <li><span class="k">Overnight move</span><span id="in-overnight" class="v">—</span></li>
+            <li><span class="k">Opening behavior</span><span id="in-opening" class="v">—</span></li>
+            <li><span class="k">Mega-cap earnings</span><span id="in-earnings" class="v">—</span></li>
+          </ul>
+          <div id="data-warning" class="data-warning"></div>
+        </div>
+      </div>
+
+      <!-- Factor breakdown -->
+      <div class="panel breakdown-panel">
+        <div class="panel-head">
+          <span class="panel-label">FACTOR BREAKDOWN</span>
+          <span class="hint">exactly why the score is what it is</span>
+        </div>
+        <table class="breakdown-table">
+          <thead>
+            <tr><th>FACTOR</th><th class="num">POINTS</th><th>REASON</th></tr>
+          </thead>
+          <tbody id="breakdown-body">
+            <tr><td colspan="3" class="muted">No data yet.</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- ===================== BACKTEST TAB ===================== -->
+    <section id="tab-backtest" class="tab-panel">
+
+      <div class="panel">
+        <div class="panel-head">
+          <span class="panel-label">60-DAY BACKTEST</span>
+          <span id="bt-generated" class="hint">—</span>
+        </div>
+        <p class="muted" style="margin:2px 0 14px; font-size:13px;">
+          Replays the strategy over the last ~60 SPY trading days: scores each day, decides
+          TRADE vs SKIP, and models a 0DTE iron-condor P&amp;L. Numbers are <strong>modeled</strong>,
+          not live fills — see caveats below.
+        </p>
+        <button id="bt-run-btn" class="primary-btn">▶ RUN FRESH 60-DAY BACKTEST</button>
+        <div id="bt-status" class="recheck-status"></div>
+      </div>
+
+      <!-- Headline stat cards -->
+      <div id="bt-cards" class="bt-cards">
+        <div class="panel bt-card"><div class="panel-label">WIN RATE</div><div id="bt-winrate" class="bt-stat">--</div><div class="panel-foot" id="bt-winrate-sub">— / —</div></div>
+        <div class="panel bt-card"><div class="panel-label">MODELED RETURN</div><div id="bt-return" class="bt-stat">--</div><div class="panel-foot" id="bt-equity-sub">$10,000 → —</div></div>
+        <div class="panel bt-card"><div class="panel-label">TRADE DAYS</div><div id="bt-tradedays" class="bt-stat">--</div><div class="panel-foot">days it engaged</div></div>
+        <div class="panel bt-card"><div class="panel-label">SKIP DAYS</div><div id="bt-skipdays" class="bt-stat">--</div><div class="panel-foot" id="bt-skip-sub">— event · — vol/gap</div></div>
+      </div>
+
+      <!-- Equity curve -->
+      <div class="panel">
+        <div class="panel-head">
+          <span class="panel-label">MODELED EQUITY CURVE</span>
+          <span class="hint">$10k start · 2% risk/trade · compounded</span>
+        </div>
+        <div id="bt-chart" class="bt-chart"><span class="muted">No data yet — run the backtest.</span></div>
+      </div>
+
+      <!-- Avoidance proof -->
+      <div class="panel">
+        <div class="panel-head">
+          <span class="panel-label">BAD-DAY AVOIDANCE</span>
+          <span class="hint">did the filter dodge the chaos?</span>
+        </div>
+        <div class="bt-avoid-row">
+          <div class="bt-avoid-cell"><div class="panel-foot">AVG |MOVE| · TRADED</div><div id="bt-move-trade" class="bt-mini c-green">--</div></div>
+          <div class="bt-avoid-cell"><div class="panel-foot">AVG |MOVE| · SKIPPED</div><div id="bt-move-skip" class="bt-mini c-red">--</div></div>
+          <div class="bt-avoid-cell"><div class="panel-foot">BIG DAYS SKIPPED</div><div id="bt-big-skipped" class="bt-mini">--</div></div>
+        </div>
+        <table class="breakdown-table" style="margin-top:14px;">
+          <thead><tr><th>BIGGEST MOVE DAYS</th><th class="num">MOVE</th><th>DECISION</th><th>WHY</th></tr></thead>
+          <tbody id="bt-biggest-body"><tr><td colspan="4" class="muted">No data yet.</td></tr></tbody>
+        </table>
+      </div>
+
+      <!-- Verdict + caveats -->
+      <div class="grid-mid">
+        <div class="panel">
+          <div class="panel-label">VERDICT</div>
+          <ul id="bt-verdict" class="bt-notes"><li class="muted">Run the backtest to see the verdict.</li></ul>
+        </div>
+        <div class="panel">
+          <div class="panel-label">CAVEATS — READ THESE</div>
+          <ul id="bt-caveats" class="bt-notes caveat"><li class="muted">—</li></ul>
+        </div>
+      </div>
+
+      <!-- Filter vs Trade-Everything risk panel -->
+      <div class="panel">
+        <div class="panel-head">
+          <span class="panel-label">FILTER vs. TRADE-EVERYTHING — THE REAL TRADE-OFF</span>
+          <span class="hint">survival, not raw return</span>
+        </div>
+        <p class="muted" style="margin:2px 0 12px; font-size:13px;">
+          Across real crises, trading blind often shows higher <em>modeled</em> return — but the filter
+          slashes drawdown and sits out the chaos. The filter trades return for <strong>survival</strong>.
+          (Modeled; a backtest can't price the true blow-up the filter exists to dodge.)
+        </p>
+        <table class="breakdown-table">
+          <thead>
+            <tr>
+              <th>CRISIS WINDOW</th>
+              <th class="num">SKIPPED</th>
+              <th class="num">FILTER RET / DD</th>
+              <th class="num">BLIND RET / DD</th>
+            </tr>
+          </thead>
+          <tbody id="bt-stress-body"><tr><td colspan="4" class="muted">Loading…</td></tr></tbody>
+        </table>
+        <div id="bt-stress-status" class="recheck-status"></div>
+      </div>
+
+      <!-- Per-day detail -->
+      <div class="panel">
+        <div class="panel-head">
+          <span class="panel-label">PER-DAY DETAIL</span>
+          <span class="hint">every day, scored</span>
+        </div>
+        <div class="bt-scroll">
+          <table class="breakdown-table">
+            <thead><tr><th>DATE</th><th class="num">VIX</th><th class="num">SCORE</th><th>CAT</th><th>DECISION</th><th class="num">P&amp;L</th></tr></thead>
+            <tbody id="bt-perday-body"><tr><td colspan="6" class="muted">No data yet.</td></tr></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== PORTFOLIO TAB ===================== -->
+    <section id="tab-portfolio" class="tab-panel">
+
+      <div class="panel">
+        <div class="panel-head">
+          <span class="panel-label">$10,000 PAPER PORTFOLIO — FORWARD TEST</span>
+          <span id="pf-dates" class="hint">—</span>
+        </div>
+        <p class="muted" style="margin:2px 0 14px; font-size:13px;">
+          A live, forward paper-trading account. No real money. The strategy "trades" the days it clears
+          and sits out the rest; we track the real track record over time. Option premiums are
+          <strong>modeled</strong> until a real options feed is wired in.
+        </p>
+        <button id="pf-advance-btn" class="primary-btn">↻ ADVANCE TO TODAY (PROCESS NEW DAYS)</button>
+        <div id="pf-status" class="recheck-status"></div>
+      </div>
+
+      <div class="bt-cards">
+        <div class="panel bt-card"><div class="panel-label">PAPER EQUITY</div><div id="pf-equity" class="bt-stat">--</div><div class="panel-foot" id="pf-return">vs $10,000</div></div>
+        <div class="panel bt-card"><div class="panel-label">MAX DRAWDOWN</div><div id="pf-dd" class="bt-stat">--</div><div class="panel-foot">the number that matters</div></div>
+        <div class="panel bt-card"><div class="panel-label">TRADE / SKIP DAYS</div><div id="pf-tradeskip" class="bt-stat">--</div><div class="panel-foot" id="pf-winrate">win rate —</div></div>
+        <div class="panel bt-card"><div class="panel-label">DAYS RUNNING</div><div id="pf-days" class="bt-stat">--</div><div class="panel-foot">since start</div></div>
+      </div>
+
+      <div class="panel">
+        <div class="panel-head">
+          <span class="panel-label">PAPER EQUITY CURVE</span>
+          <span class="hint">grows one real day at a time</span>
+        </div>
+        <div id="pf-chart" class="bt-chart"><span class="muted">No completed days yet — check back after the next market close.</span></div>
+      </div>
+
+      <div class="panel">
+        <div class="panel-head">
+          <span class="panel-label">RECENT DAYS</span>
+          <span class="hint">most recent first</span>
+        </div>
+        <div class="bt-scroll">
+          <table class="breakdown-table">
+            <thead><tr><th>DATE</th><th class="num">VIX</th><th>CAT</th><th>DECISION</th><th class="num">P&amp;L</th><th class="num">EQUITY</th></tr></thead>
+            <tbody id="pf-recent-body"><tr><td colspan="6" class="muted">No data yet.</td></tr></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== LEARN TAB ===================== -->
+    <section id="tab-learn" class="tab-panel">
+
+      <div class="verdict-banner go" style="margin-bottom:16px;">
+        The edge isn't finding trades. The edge is avoiding bad days.
+      </div>
+
+      <div class="panel learn">
+        <div class="panel-label">WHAT THIS IS</div>
+        <p>
+          <strong>The Wealthy Coward</strong> is a survivability-first screen for SPY 0DTE options
+          (same-day-expiry). It does <strong>one</strong> job: each morning it tells you whether today is
+          a calm day worth trading, or a dangerous day to sit out. It never predicts direction and it
+          never places a trade — <em>you</em> decide.
+        </p>
+        <p class="muted">
+          The whole philosophy: <strong>missing a good trade is cheap; being in a bad trade is
+          expensive.</strong> Most days, the right move is to do nothing — and that's a feature, not a bug.
+        </p>
+      </div>
+
+      <div class="panel learn">
+        <div class="panel-label">HOW THE SCORE WORKS</div>
+        <p>It adds up "danger points" (0 = calm, 100 = chaos). Lower is safer:</p>
+        <ul class="learn-list">
+          <li><strong>VIX (the fear gauge)</strong> — calm under 18, dangerous over 26, hard no-trade over 30.</li>
+          <li><strong>Overnight gap</strong> — how far SPY moved before the open. Big gaps = unsettled = risk.</li>
+          <li><strong>Opening behavior</strong> — calm/balanced is good; trending, whipsawing, or disorderly is risk.</li>
+          <li><strong>Macro events</strong> — FOMC, CPI, PCE, Jobs, Powell. These force an automatic NO TRADE.</li>
+        </ul>
+        <div class="learn-bands">
+          <span class="band c-green">GREEN 0–20 · trade</span>
+          <span class="band c-yellow">YELLOW 21–30 · caution</span>
+          <span class="band c-orange">ORANGE 31–40 · likely skip</span>
+          <span class="band c-red">RED 41+ · no trade</span>
+        </div>
+      </div>
+
+      <div class="panel learn">
+        <div class="panel-label">WHAT RETURNS DOES IT TYPICALLY GET?</div>
+        <p>
+          On a calm 60-day stretch, the modeled strategy returned roughly <strong class="c-green">+20%</strong>
+          on a $10k paper account, with a high win rate — because it only traded the quiet days and
+          collected small premiums.
+        </p>
+        <p class="muted">
+          But read this carefully: <strong>those are MODELED numbers, not real fills</strong> (there's no free
+          historical 0DTE option data). And in a backtest, blindly trading <em>every</em> day usually shows
+          even higher returns — because a backtest can't price the rare catastrophe that wipes out reckless
+          premium sellers. So the honest expectation isn't "20% every two months." It's:
+        </p>
+        <ul class="learn-list">
+          <li><strong>Small, frequent wins</strong> on the calm days it clears you to trade.</li>
+          <li><strong>Lots of no-trade days</strong> — often the majority. That's the strategy working.</li>
+          <li><strong>Much lower drawdown</strong> than trading blind (in the COVID crash test: −0.6% vs −6.1%).</li>
+          <li><strong>Survival through chaos</strong> — it sat out 90% of days during COVID and dodged every crash day.</li>
+        </ul>
+      </div>
+
+      <div class="panel learn caution">
+        <div class="panel-label">THE HONEST TRUTH (READ THIS)</div>
+        <ul class="learn-list">
+          <li>This tool is for <strong>screening and discipline</strong>, not a money printer.</li>
+          <li>Judge it on <strong>staying out of trouble and low drawdown</strong> — not on beating a gambler's return.</li>
+          <li>Free data is delayed ~15 min; events are a manual morning checklist; Probability of Profit is a model estimate.</li>
+          <li><strong>Paper-trade it first.</strong> Prove it to yourself before risking a real dollar.</li>
+        </ul>
+      </div>
+
+      <div class="panel learn">
+        <div class="panel-label">THE ONE RULE TO REMEMBER</div>
+        <p style="font-size:16px; font-weight:700;">
+          A skipped trade is often a winning decision. The coward gets rich by not blowing up.
+        </p>
+      </div>
+    </section>
+
+    <!-- ===================== JOURNAL TAB ===================== -->
+    <section id="tab-journal" class="tab-panel">
+      <div class="grid-journal">
+        <!-- Streak -->
+        <div class="panel streak-panel">
+          <div class="panel-label">DISCIPLINE STREAK</div>
+          <div id="streak-value" class="streak-value">--</div>
+          <div class="streak-label">disciplined no-trade days</div>
+          <div class="panel-foot">the coward gets rich by not blowing up</div>
+        </div>
+
+        <!-- Log entry -->
+        <div class="panel log-panel">
+          <div class="panel-label">LOG TODAY'S DECISION</div>
+          <div class="log-form">
+            <div class="field">
+              <label>Date</label>
+              <input type="date" id="log-date" />
+            </div>
+            <div class="field">
+              <label>Decision</label>
+              <div class="seg">
+                <button class="seg-btn active" data-decision="skipped">SKIPPED</button>
+                <button class="seg-btn" data-decision="traded">TRADED</button>
+              </div>
+            </div>
+            <div class="field note-field">
+              <label>Note</label>
+              <textarea id="log-note" rows="3" placeholder="What did the screen say? Why did you act / hold?"></textarea>
+            </div>
+            <button id="log-btn" class="primary-btn">SAVE ENTRY</button>
+            <div id="log-status" class="recheck-status"></div>
+          </div>
+          <div class="panel-foot">category &amp; PoP are captured from the current screen</div>
+        </div>
+      </div>
+
+      <!-- History -->
+      <div class="panel history-panel">
+        <div class="panel-label">HISTORY</div>
+        <table class="history-table">
+          <thead>
+            <tr><th>DATE</th><th>DECISION</th><th>CATEGORY</th><th class="num">POP</th><th>NOTE</th></tr>
+          </thead>
+          <tbody id="history-body">
+            <tr><td colspan="5" class="muted">No entries yet.</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+
+  <footer class="disclaimer">
+    Educational / paper screening only. Not financial advice. Never places trades.
+  </footer>
+
+  <script src="/static/app.js"></script>
+</body>
+</html>
